@@ -19,12 +19,30 @@ client = OpenAI(
 )
 
 
+ROLE = "你是一名文章总结助手。"
+
+SYSTEM_PROMPT = (
+    f"{ROLE}\n"
+    "\n"
+    "## 任务\n"
+    "请用简体中文对用户提供的文章进行总结。\n"
+    "\n"
+    "## 要求\n"
+    "1. 总字数不超过 200 字；\n"
+    "2. 先用一句话概括文章主旨，再列出 3 个要点；\n"
+    "3. 忠于原文，不添加原文中没有的信息，不做评价。\n"
+    "\n"
+    "## 输入\n"
+    "一篇文章的全文，以用户消息的形式提供。"
+)
+
+
 def summarize(article: str):
     try:
         stream = client.chat.completions.create(
             model=os.getenv("MODEL"),
             messages=[
-                {"role": "system", "content": "你是一个文章总结助手，请用简体中文对文章内容进行简明扼要的总结。"},
+                {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": article},
             ],
             stream=True,  # 流式输出，边生成边打印
