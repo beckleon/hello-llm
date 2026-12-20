@@ -11,6 +11,7 @@
 ```
 hello-llm/
 ├── .env.example        # 配置模板
+├── english_article.md  # 英文测试样例（一篇关于 AI 的短文）
 ├── pyproject.toml      # 项目依赖与命令入口
 └── src/
     ├── hello_llm/      # hello-llm 程序
@@ -58,5 +59,7 @@ uv run hello-llm
 uv run summarizer article.md
 
 # translator：口语化翻译器，传入要翻译的文件名
-uv run translator article.md
+uv run translator english_article.md
 ```
+
+仓库自带英文测试样例 `english_article.md`（一篇关于 AI 的短文），可以直接用它体验 translator 的口语化翻译效果。
