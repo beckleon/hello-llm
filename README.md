@@ -1,9 +1,10 @@
 # hello-llm
 
-大语言模型（LLM）入门实战项目，基于 OpenAI SDK 调用大模型 API，包含两个示例程序：
+大语言模型（LLM）入门实战项目，基于 OpenAI SDK 调用大模型 API，包含三个示例程序：
 
 - **hello-llm**：最简单的 LLM 调用示例，向模型发送一句话并打印回复
 - **summarizer**：文章总结器，从命令行读入一个文件，调用大模型总结文章内容并输出
+- **translator**：口语化翻译器，从命令行读入一个文件，调用大模型翻译文章并输出口语化的中文译文
 
 ## 项目结构
 
@@ -14,7 +15,9 @@ hello-llm/
 └── src/
     ├── hello_llm/      # hello-llm 程序
     │   └── main.py
-    └── summarizer/     # summarizer 程序
+    ├── summarizer/     # summarizer 程序
+    │   └── main.py
+    └── translator/     # translator 程序
         └── main.py
 ```
 
@@ -53,4 +56,7 @@ uv run hello-llm
 
 # summarizer：文章总结器，传入要总结的文件名
 uv run summarizer article.md
+
+# translator：口语化翻译器，传入要翻译的文件名
+uv run translator article.md
 ```
