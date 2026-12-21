@@ -1,10 +1,11 @@
 # hello-llm
 
-大语言模型（LLM）入门实战项目，基于 OpenAI SDK 调用大模型 API，包含三个示例程序：
+大语言模型（LLM）入门实战项目，基于 OpenAI SDK 调用大模型 API，包含四个示例程序：
 
 - **hello-llm**：最简单的 LLM 调用示例，向模型发送一句话并打印回复
 - **summarizer**：文章总结器，从命令行读入一个文件，调用大模型总结文章内容并输出
 - **translator**：口语化翻译器，从命令行读入一个文件，调用大模型翻译文章并输出口语化的中文译文
+- **sentiment**：短文本情绪判断器，从命令行读入一句话或短评，输出情绪标签（正面/负面/中性）和简要理由
 
 ## 项目结构
 
@@ -18,7 +19,9 @@ hello-llm/
     │   └── main.py
     ├── summarizer/     # summarizer 程序
     │   └── main.py
-    └── translator/     # translator 程序
+    ├── translator/     # translator 程序
+    │   └── main.py
+    └── sentiment/      # sentiment 程序
         └── main.py
 ```
 
@@ -60,6 +63,9 @@ uv run summarizer article.md
 
 # translator：口语化翻译器，传入要翻译的文件名
 uv run translator english_article.md
+
+# sentiment：短文本情绪判断器，传入一句话或短评（注意用引号包起来）
+uv run sentiment "这家店的服务太差了，再也不来了"
 ```
 
 仓库自带英文测试样例 `english_article.md`（一篇关于 AI 的短文），可以直接用它体验 translator 的口语化翻译效果。
